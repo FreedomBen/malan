@@ -153,6 +153,7 @@ CI/CD is handled by GitHub Actions in `.github/workflows/build-test-deploy.yaml`
 - Staging: every push/merge to `main` builds, tests, publishes, and deploys to staging automatically.
 - Production: push a tag (e.g., `prod-$(date '+%Y-%m-%d-%H-%M-%S')`) to trigger a production deploy.
 - Build/publish/deploy logic lives in `scripts/build-release.sh`, `scripts/push-release.sh`, and `scripts/deploy-release.sh`.
+- Image scan: after each build, the `scan` job runs [Trivy](https://trivy.dev) on the pushed production image and uploads the fixable CRITICAL and HIGH findings to the repository's code scanning alerts. It is report-only: findings never fail the job, and no deploy waits for it.
 - The production image (built from `Dockerfile.prod`) is a multi-stage `mix release` — the runtime stage carries no `mix`, no compilers, and no source. Run release tasks with `/app/bin/malan eval "Malan.Release.migrate()"` (or `Malan.Release.create_and_migrate()`, `Malan.Release.setup()`, `Malan.Release.reencrypt_totp_secrets()`), and connect a remote IEx with `/app/bin/malan remote`. The dev image (`Dockerfile`) still runs `mix phx.server` directly.
 
 ### TOTP encryption keys
