@@ -132,11 +132,13 @@ jobs:
       # Third-party actions are pinned by commit SHA, never by tag:
       # trivy-action's tags were force-pushed to malware in March 2026
       # (CVE-2026-33634). SARIF comes first, so a failing scan step below
-      # can never skip the upload.
+      # can never skip the upload. `scanners: vuln` turns off Trivy's secret
+      # scanner, whose findings would name files in this public job log.
       - name: Scan Image (SARIF)
         uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
         with:
           image-ref: docker.io/freedomben/malan:${{ env.RELEASE_VERSION }}
+          scanners: vuln
           format: sarif
           output: trivy-results.sarif
           severity: CRITICAL,HIGH
@@ -152,6 +154,7 @@ jobs:
         uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
         with:
           image-ref: docker.io/freedomben/malan:${{ env.RELEASE_VERSION }}
+          scanners: vuln
           severity: CRITICAL,HIGH
           ignore-unfixed: true
           exit-code: "0" # report-only: findings never fail the job
