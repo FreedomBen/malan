@@ -9,7 +9,7 @@
 # only — none of the compilers, dev headers, mix, or source live in the
 # final image.
 # ============================================================================
-FROM almalinux:10.1 AS builder
+FROM almalinux:10.3 AS builder
 
 # These are required to be in place for `mix compile`/`mix release` to
 # run, but the real values are injected via Secret at runtime (see
@@ -143,7 +143,7 @@ RUN mix compile \
 # psql client for ad-hoc DB operations, and ncat for the start script's
 # Postgres readiness probe.
 # ============================================================================
-FROM almalinux:10.1 AS runtime
+FROM almalinux:10.3 AS runtime
 
 ENV USER_HOME=/home/docker
 ENV LANG=en_US.UTF-8

@@ -1,4 +1,4 @@
-FROM almalinux:10.1
+FROM almalinux:10.3
 
 ENV USER_HOME /home/docker
 ENV LANG en_US.UTF-8
